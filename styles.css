@@ -282,3 +282,6 @@ p { margin: 0 0 1em; }
 .check { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; color: var(--text); cursor: pointer; line-height: 1.45; }
 .check input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green); }
 .field--check.invalid .check { color: var(--err); }
+.foot-note p { margin: 0 0 6px; }
+.foot-note p:last-child { margin-bottom: 0; }
+.foot-note strong { color: #fff; }
