@@ -275,3 +275,10 @@ p { margin: 0 0 1em; }
 @media (max-width: 600px) { .lm-backdrop { padding: 0; align-items: flex-end; } .lm-dialog { border-radius: 16px 16px 0 0; max-height: 92vh; } .lm-head { padding: 16px 18px; } .lm-body.legal { padding: 0 18px 22px; } .lm-head h2 { font-size: 1.2rem; } }
 .form-error { margin: 12px 0 0; padding: 10px 14px; border-radius: 8px; background: #fbeceb; color: var(--err); font-size: .9rem; font-weight: 600; }
 .form-error a { color: var(--err); }
+
+/* Povinný souhlas a chybové stavy výběrů */
+.field.invalid select { border-color: var(--err); }
+.field--check { margin: 4px 0 6px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; color: var(--text); cursor: pointer; line-height: 1.45; }
+.check input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green); }
+.field--check.invalid .check { color: var(--err); }

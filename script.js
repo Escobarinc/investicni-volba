@@ -4,39 +4,42 @@
 const form = document.getElementById('leadForm');
 const thanks = document.getElementById('thanks');
 
+// Všechna pole jsou povinná: jméno, e-mail, telefon, všechny výběry i souhlas.
 const rules = {
   name: (v) => v.trim().length > 1,
   email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
-  phone: (v) => !v.trim() || v.replace(/[^\d]/g, '').length >= 9,
+  phone: (v) => v.replace(/[^\d]/g, '').length >= 9,
 };
 
 function validate() {
   let ok = true;
-  for (const [field, test] of Object.entries(rules)) {
-    const input = form.elements[field];
-    const valid = test(input.value);
-    input.closest('.field').classList.toggle('invalid', !valid);
+  const mark = (el, valid) => {
+    el.closest('.field').classList.toggle('invalid', !valid);
     if (!valid) ok = false;
-  }
+  };
+  for (const [field, test] of Object.entries(rules)) mark(form.elements[field], test(form.elements[field].value));
+  form.querySelectorAll('select').forEach((s) => mark(s, !!s.value));
+  mark(form.elements.consent, form.elements.consent.checked);
   return ok;
 }
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!validate()) {
-    form.querySelector('.invalid input')?.focus();
+    form.querySelector('.invalid input, .invalid select')?.focus();
     return;
   }
 
-  const answers = [...form.querySelectorAll('select')]
-    .map((s) => `${s.getAttribute('aria-label')}: ${s.value || '—'}`)
+  // Do poznámky leadu jen parametry formuláře (bez jména, e-mailu a telefonu) a název staženého PDF.
+  const answers = [`Stažené PDF: ${form.dataset.pdfName}`]
+    .concat([...form.querySelectorAll('select')].map((s) => `${s.getAttribute('aria-label')}: ${s.value}`))
     .join('\n');
 
   const lead = {
     name: form.elements.name.value.trim(),
     email: form.elements.email.value.trim(),
     phone: form.elements.phone.value.trim(),
-    consent: true,
+    consent: form.elements.consent.checked,
     formular: form.dataset.formular,
     message: answers,
   };
@@ -78,5 +81,8 @@ function showError(html) {
 }
 
 form.addEventListener('input', (e) => {
+  e.target.closest('.field')?.classList.remove('invalid');
+});
+form.addEventListener('change', (e) => {
   e.target.closest('.field')?.classList.remove('invalid');
 });
